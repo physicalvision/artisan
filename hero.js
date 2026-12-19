@@ -94,7 +94,7 @@
   const header = document.querySelector('.site-nav');
   const toggle = header.querySelector('.nav-toggle');
   const menu = header.querySelector('nav');
-  const mobile = window.matchMedia('(max-width: 1000px)');
+  const mobile = window.matchMedia('(max-width: 1140px)');
   function setMenu(open) {
     const expanded = mobile.matches && open;
     header.classList.toggle('nav-open', expanded);

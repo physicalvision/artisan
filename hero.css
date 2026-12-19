@@ -1,5 +1,7 @@
 /* The reference uses a 240vh introduction with a sticky 100vh video stage. */
 .site-nav { position: fixed; inset: 0 0 auto; z-index: 50; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 32px; background: #fffffff2; border-bottom: 1px solid #1112; }
+.site-brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.venue { border-left: 1px solid #ccc; padding-left: 12px; font-size: 13px; font-weight: 600; }
 .site-mark { font-size: 13px; font-weight: 700; text-transform: uppercase; }
 .site-nav nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .site-nav nav a { padding: 8px 10px; font-size: 12px; font-weight: 500; color: #505050; }
@@ -75,13 +77,16 @@
   .hero .scene-caption { flex-direction: column; align-items: center; gap: 5px; text-align: center; }
 }
 @media (max-width: 380px) {
+  .site-nav { padding-inline: 10px; column-gap: 6px; }
+  .site-brand { gap: 6px; }
+  .venue { padding-left: 6px; font-size: 12px; }
   .author-row { column-gap: 10px; }
   .authors { font-size: 15px; }
   .affiliations { font-size: 13px; }
 }
 
 /* Keep the expanded section navigation on one row; use the menu on tablets. */
-@media (min-width: 701px) and (max-width: 1000px) {
+@media (min-width: 701px) and (max-width: 1140px) {
   .site-nav { padding: 8px 18px; min-height: 54px; flex-wrap: wrap; gap: 0 12px; }
   .site-nav.is-enhanced .nav-toggle { display: block; padding: 6px 10px; border: 1px solid #ccc; border-radius: 5px; background: #fff; font-size: 12px; }
   .site-nav nav { width: 100%; padding-top: 8px; }
