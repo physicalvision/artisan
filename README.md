@@ -4,15 +4,29 @@
 
 <h3 align="center"><strong>Towards Physically Grounded Articulated 3D Assets:<br>A Multi-Agent Pipeline and Benchmark</strong></h3>
 
+<p align="center"><strong>Accepted at ICLR 2027</strong></p>
+
 <p align="center">
-  <a href="https://master-cai.github.io/">Xudong Cai</a>,
-  <a href="https://ruijiezhu94.github.io/ruijiezhu/">Ruijie Zhu</a>,
-  <a href="https://www.linkedin.com/in/haoliang-shang-1544b1116">Haoliang Shang</a>,
-  <a href="https://ruiningli.com/">Ruining Li</a>,<br>
-  <a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a>,
-  <a href="https://elliottwu.com/">Shangzhe Wu</a>,
-  <a href="http://www.robots.ox.ac.uk/~vedaldi">Andrea Vedaldi</a>,
-  <a href="https://physicalvision.github.io/people/~chuanxia">Chuanxia Zheng</a>
+  <a href="https://master-cai.github.io/">Xudong Cai</a><sup>1#*</sup>,
+  <a href="https://ruijiezhu94.github.io/ruijiezhu/">Ruijie Zhu</a><sup>1*</sup>,
+  <a href="https://www.linkedin.com/in/haoliang-shang-1544b1116">Haoliang Shang</a><sup>1,2*</sup>,
+  <a href="https://ruiningli.com/">Ruining Li</a><sup>3*</sup>,<br>
+  <a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a><sup>2,4</sup>,
+  <a href="https://elliottwu.com/">Shangzhe Wu</a><sup>5</sup>,
+  <a href="http://www.robots.ox.ac.uk/~vedaldi">Andrea Vedaldi</a><sup>3</sup>,
+  <a href="https://physicalvision.github.io/people/~chuanxia">Chuanxia Zheng</a><sup>1</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup> PVG, Nanyang Technological University &nbsp; · &nbsp;
+  <sup>2</sup> ETH Zurich &nbsp; · &nbsp;
+  <sup>3</sup> VGG, University of Oxford<br>
+  <sup>4</sup> Microsoft &nbsp; · &nbsp;
+  <sup>5</sup> University of Cambridge
+</p>
+
+<p align="center">
+  <sup>#</sup> Project lead &nbsp; · &nbsp; <sup>*</sup> Core technical contribution
 </p>
 
 <p align="center">
@@ -147,14 +161,13 @@ evaluation modes and output formats.
 If you find our work useful, please cite:
 
 ```bibtex
-@misc{cai2026artisan,
-  title  = {Towards Physically Grounded Articulated 3D Assets: A Multi-Agent Pipeline and Benchmark},
-  author = {Cai, Xudong and Zhu, Ruijie and Shang, Haoliang and Li, Ruining and
-            Pollefeys, Marc and Wu, Shangzhe and Vedaldi, Andrea and Zheng, Chuanxia},
-  year   = {2026},
-  eprint = {2610.13947},
-  archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2610.13947}
+@inproceedings{cai2027artisan,
+  title     = {Towards Physically Grounded Articulated {3D} Assets: A Multi-Agent Pipeline and Benchmark},
+  author    = {Cai, Xudong and Zhu, Ruijie and Shang, Haoliang and Li, Ruining and
+               Pollefeys, Marc and Wu, Shangzhe and Vedaldi, Andrea and Zheng, Chuanxia},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2610.13947}
 }
 ```
 
