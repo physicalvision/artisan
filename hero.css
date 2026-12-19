@@ -16,7 +16,8 @@
 .hero h1 { max-width: none; margin: 0; font-size: clamp(36px, 4.65vw, 56px); line-height: 1.04; font-weight: 650; letter-spacing: 0; text-wrap: balance; }
 .hero h1 strong { font-weight: inherit; }
 .hero .keep-together { white-space: nowrap; }
-.authors { display: grid; gap: 10px; margin: 28px auto 0; font-size: clamp(16px, 2vw, 22px); font-weight: 520; line-height: 1.45; }
+.paper-venue { margin-top: 20px; color: #ffda83; font-size: clamp(22px, 2.4vw, 32px); font-weight: 750; line-height: 1.2; letter-spacing: .06em; text-shadow: 0 2px 8px #0008; }
+.authors { display: grid; gap: 10px; margin: 16px auto 0; font-size: clamp(16px, 2vw, 22px); font-weight: 520; line-height: 1.45; }
 .author-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
 .author-row>span { white-space: nowrap; }
 .authors a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
@@ -62,7 +63,8 @@
   .hero-stage { min-height: 0; }
   .hero-content { width: calc(100% - 36px); padding: 78px 0 calc(var(--hero-controls-height, 186px) + 24px); }
   .hero h1 { font-size: clamp(27px, 5.2vw, 36px); line-height: 1.12; }
-  .authors { margin-top: 22px; gap: 8px; font-size: 16px; }
+  .paper-venue { margin-top: 16px; }
+  .authors { margin-top: 12px; gap: 8px; font-size: 16px; }
   .author-row { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 18px; }
   .affiliations { margin-top: 18px; gap: 6px 14px; font-size: 14px; }
   .affiliation-row { column-gap: 14px; }
