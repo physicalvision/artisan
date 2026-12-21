@@ -139,6 +139,34 @@ def part_index_for_object(
     return 0
 
 
+def mesh_part_index(
+    obj: bpy.types.Object,
+    part_names: list[str],
+    role: str,
+    link_to_part: dict[str, int] | None = None,
+) -> int:
+    """Read the closest owning link before trying the mesh display name.
+
+    The SDK shortens visual node names to fit Blender's byte limit. The
+    parent link's articulation metadata still carries the full URDF name.
+    """
+    if role == "ours" and link_to_part is not None:
+        current = obj
+        while current is not None:
+            meta = current.get("articulation")
+            if (
+                current.name.startswith("link::")
+                and hasattr(meta, "get")
+                and meta.get("kind") == "link"
+            ):
+                link = meta.get("link")
+                if not isinstance(link, str) or link not in link_to_part:
+                    raise ValueError(f"Unknown URDF owner for prediction mesh {obj.name!r}")
+                return link_to_part[link]
+            current = current.parent
+    return part_index_for_object(obj.name, part_names, role, link_to_part)
+
+
 def object_world_bounds(obj: bpy.types.Object) -> tuple[np.ndarray, np.ndarray]:
     points = np.asarray(
         [tuple(obj.matrix_world @ Vector(corner)) for corner in obj.bound_box], dtype=np.float64
@@ -173,7 +201,7 @@ def raw_part_geometry(
     all_highs = []
     total_area = 0.0
     for obj in imported_meshes():
-        part_id = part_index_for_object(obj.name, part_names, role, link_to_part)
+        part_id = mesh_part_index(obj, part_names, role, link_to_part)
         lo, hi = object_world_bounds(obj)
         area = max(object_world_area(obj), 1e-12)
         grouped[part_id].append({"lo": lo, "hi": hi, "area": area, "object": obj.name})
@@ -403,7 +431,7 @@ def collect_part_donors(
     retained_materials = []
     image_users: dict[int, dict] = {}
     for obj in imported_meshes():
-        part_id = part_index_for_object(obj.name, part_names, "ours", link_to_part)
+        part_id = mesh_part_index(obj, part_names, "ours", link_to_part)
         lo, hi = object_world_bounds(obj)
         material = dominant_material(obj)
         if material is not None:
